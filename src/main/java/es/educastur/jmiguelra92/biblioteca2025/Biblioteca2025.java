@@ -980,8 +980,8 @@ public class Biblioteca2025 {
                 .forEach(p -> System.out.println(p));
 
     }
-    
-        private static void libroMasLeido() {
+
+    private static void libroMasLeido() {
         ArrayList<Integer> contadoresLibros = new ArrayList();
         int contador;
         for (Libro l : libros) {
@@ -1079,21 +1079,20 @@ public class Biblioteca2025 {
 
     }
 
-    public static void ordenarConStreams(){
+    public static void ordenarConStreams() {
         System.out.println("\nListado de libros ordenados alfabeticamente por título:");
-        libros.stream().sorted(Comparator.comparing(Libro::getTitulo)).forEach(l->System.out.println(l));
-     
+        libros.stream().sorted(Comparator.comparing(Libro::getTitulo)).forEach(l -> System.out.println(l));
+
         System.out.println("\nListado de libros ordenados por ejemplares de + a -:");
-        libros.stream().sorted(Comparator.comparing(Libro::getEjemplares).reversed()).forEach(l->System.out.println(l));
-    
-        
+        libros.stream().sorted(Comparator.comparing(Libro::getEjemplares).reversed()).forEach(l -> System.out.println(l));
+
         System.out.println("\nListado de Prestamos ordenados por Fecha prestamo:");
-        prestamos.stream().sorted(Comparator.comparing(Prestamo::getFechaPrest)).forEach(p->System.out.println(p));
+        prestamos.stream().sorted(Comparator.comparing(Prestamo::getFechaPrest)).forEach(p -> System.out.println(p));
         /*
         System.out.println("\nListado de libros ordenados por número de prestamos:");
         libros.stream().sorted(Comparator.comparing(l->numPrestamosLibro((Libro) l)).reversed())
                 .forEach(l->System.out.println(l + " Unidades prestadas: " + numPrestamosLibro(l)));
-*/
+         */
     }
 
     public static int numPrestamosLibro(String isbn) {
