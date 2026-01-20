@@ -4,7 +4,11 @@ import java.time.LocalDate;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Map;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Biblioteca2025 {
 
@@ -17,10 +21,10 @@ public class Biblioteca2025 {
 
     public static void main(String[] args) {
         //cargaDatos();
-        //menuPrincipal();
+        cargaDatosPrueba12();
+        menuPrincipal();
         //prestamosUsuario();
         //totalPrestamos();
-        cargaDatosPrueba12();
 
         //uno();
         //dos();
@@ -34,59 +38,61 @@ public class Biblioteca2025 {
      * Metodo para pre-cargar datos al programa
      *
      *
-     * public static void cargaDatos() { libros.add(new Libro("1-11", "El
-     * Hobbit", "JRR Tolkien", "Aventuras", 3)); libros.add(new Libro("1-22",
-     * "El Silmarillon", "JRR Tolkien", "Aventuras", 3)); libros.add(new
-     * Libro("1-33", "El Medico", "N. Gordon", "Aventuras", 4)); libros.add(new
-     * Libro("1-44", "Chaman", "N. Gordon", "Aventuras", 3)); libros.add(new
-     * Libro("1-55", "Momo", "M. Ende", "Aventuras", 2)); libros.add(new
-     * Libro("1-66", "Paraiso inhabitado", "A.M.Matute", "Aventuras", 2));
-     * libros.add(new Libro("1-77", "Olvidado Rey Gudu", "A.M.Matute",
-     * "Aventuras", 0)); libros.add(new Libro("1-88", "El ultimo barco",
-     * "D.Villar", "Novela Negra", 3)); libros.add(new Libro("1-99", "Ojos de
-     * agua", "D.Villar", "Novela Negra", 0));
-     *
-     * usuarios.add(new Usuario("11", "Ana", "ana@email.com", "621111111"));
-     * usuarios.add(new Usuario("22", "David", "david@email.com", "622222222"));
-     * usuarios.add(new Usuario("33", "Bea", "bea@email.com", "623333333"));
-     * usuarios.add(new Usuario("44", "Lucas", "lucas@email.com", "624444444"));
-     * usuarios.add(new Usuario("55", "Carlota", "carlota@email.com",
-     * "625555555")); usuarios.add(new Usuario("66", "Juan", "juan@email.com",
-     * "626666666"));
-     *
-     * LocalDate hoy = LocalDate.now(); //OBTENEMOS LA FECHA DE HOY CON EL
-     * MÉTODO now()
-     *
-     * //PRESTAMOS "NORMALES" REALIZADOS HOY Y QUE SE HAN DE DEVOLVER EN 15
-     * DÍAS prestamos.add(new Prestamo(libros.get(0), usuarios.get(0), hoy,
-     * hoy.plusDays(15))); prestamos.add(new Prestamo(libros.get(1),
-     * usuarios.get(0), hoy, hoy.plusDays(15))); prestamos.add(new
-     * Prestamo(libros.get(5), usuarios.get(0), hoy, hoy.plusDays(15)));
-     * prestamos.add(new Prestamo(libros.get(6), usuarios.get(4), hoy,
-     * hoy.plusDays(15))); prestamos.add(new Prestamo(libros.get(6),
-     * usuarios.get(1), hoy, hoy.plusDays(15))); //PRESTAMOS QUE YA TENIAN QUE
-     * HABER SIDO DEVUELTOS PORQUE SU FECHA DE DEVOLUCIÓN ES ANTERIOR A HOY
-     * prestamos.add(new Prestamo(libros.get(5), usuarios.get(1),
-     * hoy.minusDays(17), hoy.minusDays(2))); prestamos.add(new
-     * Prestamo(libros.get(1), usuarios.get(4), hoy.minusDays(18),
-     * hoy.minusDays(3))); prestamos.add(new Prestamo(libros.get(2),
-     * usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5))); prestamos.add(new
-     * Prestamo(libros.get(3), usuarios.get(4), hoy.minusDays(20),
-     * hoy.minusDays(5)));
-     *
-     * //PRESTAMOS HISTORICOS QUE YA HAN SIDO DEVUELTOS Y POR TANTO ESTÁN EN LA
-     * COLECCION prestamosHist prestamosHist.add(new Prestamo(libros.get(0),
-     * usuarios.get(0), hoy.minusDays(20), hoy.minusDays(5)));
-     * prestamosHist.add(new Prestamo(libros.get(2), usuarios.get(0),
-     * hoy.minusDays(20), hoy.minusDays(5))); prestamosHist.add(new
-     * Prestamo(libros.get(7), usuarios.get(4), hoy.minusDays(20),
-     * hoy.minusDays(5))); prestamosHist.add(new Prestamo(libros.get(5),
-     * usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5)));
-     * prestamosHist.add(new Prestamo(libros.get(1), usuarios.get(1),
-     * hoy.minusDays(20), hoy.minusDays(5))); prestamosHist.add(new
-     * Prestamo(libros.get(7), usuarios.get(2), hoy.minusDays(15), hoy));
-     * prestamosHist.add(new Prestamo(libros.get(6), usuarios.get(3),
-     * hoy.minusDays(15), hoy)); }
+     */
+    /*
+      public static void cargaDatos() { libros.add(new Libro("1-11", "El
+      Hobbit", "JRR Tolkien", "Aventuras", 3)); libros.add(new Libro("1-22",
+      "El Silmarillon", "JRR Tolkien", "Aventuras", 3)); libros.add(new
+      Libro("1-33", "El Medico", "N. Gordon", "Aventuras", 4)); libros.add(new
+      Libro("1-44", "Chaman", "N. Gordon", "Aventuras", 3)); libros.add(new
+      Libro("1-55", "Momo", "M. Ende", "Aventuras", 2)); libros.add(new
+      Libro("1-66", "Paraiso inhabitado", "A.M.Matute", "Aventuras", 2));
+      libros.add(new Libro("1-77", "Olvidado Rey Gudu", "A.M.Matute",
+      "Aventuras", 0)); libros.add(new Libro("1-88", "El ultimo barco",
+      "D.Villar", "Novela Negra", 3)); libros.add(new Libro("1-99", "Ojos de
+      agua", "D.Villar", "Novela Negra", 0));
+     
+      usuarios.add(new Usuario("11", "Ana", "ana@email.com", "621111111"));
+      usuarios.add(new Usuario("22", "David", "david@email.com", "622222222"));
+      usuarios.add(new Usuario("33", "Bea", "bea@email.com", "623333333"));
+      usuarios.add(new Usuario("44", "Lucas", "lucas@email.com", "624444444"));
+      usuarios.add(new Usuario("55", "Carlota", "carlota@email.com",
+      "625555555")); usuarios.add(new Usuario("66", "Juan", "juan@email.com",
+      "626666666"));
+     
+      LocalDate hoy = LocalDate.now(); //OBTENEMOS LA FECHA DE HOY CON EL
+      MÉTODO now()
+     
+      //PRESTAMOS "NORMALES" REALIZADOS HOY Y QUE SE HAN DE DEVOLVER EN 15
+      DÍAS prestamos.add(new Prestamo(libros.get(0), usuarios.get(0), hoy,
+      hoy.plusDays(15))); prestamos.add(new Prestamo(libros.get(1),
+      usuarios.get(0), hoy, hoy.plusDays(15))); prestamos.add(new
+      Prestamo(libros.get(5), usuarios.get(0), hoy, hoy.plusDays(15)));
+      prestamos.add(new Prestamo(libros.get(6), usuarios.get(4), hoy,
+      hoy.plusDays(15))); prestamos.add(new Prestamo(libros.get(6),
+      usuarios.get(1), hoy, hoy.plusDays(15))); //PRESTAMOS QUE YA TENIAN QUE
+      HABER SIDO DEVUELTOS PORQUE SU FECHA DE DEVOLUCIÓN ES ANTERIOR A HOY
+      prestamos.add(new Prestamo(libros.get(5), usuarios.get(1),
+      hoy.minusDays(17), hoy.minusDays(2))); prestamos.add(new
+      Prestamo(libros.get(1), usuarios.get(4), hoy.minusDays(18),
+      hoy.minusDays(3))); prestamos.add(new Prestamo(libros.get(2),
+      usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5))); prestamos.add(new
+      Prestamo(libros.get(3), usuarios.get(4), hoy.minusDays(20),
+      hoy.minusDays(5)));
+     
+      //PRESTAMOS HISTORICOS QUE YA HAN SIDO DEVUELTOS Y POR TANTO ESTÁN EN LA
+      COLECCION prestamosHist prestamosHist.add(new Prestamo(libros.get(0),
+      usuarios.get(0), hoy.minusDays(20), hoy.minusDays(5)));
+      prestamosHist.add(new Prestamo(libros.get(2), usuarios.get(0),
+      hoy.minusDays(20), hoy.minusDays(5))); prestamosHist.add(new
+      Prestamo(libros.get(7), usuarios.get(4), hoy.minusDays(20),
+      hoy.minusDays(5))); prestamosHist.add(new Prestamo(libros.get(5),
+      usuarios.get(4), hoy.minusDays(20), hoy.minusDays(5)));
+      prestamosHist.add(new Prestamo(libros.get(1), usuarios.get(1),
+      hoy.minusDays(20), hoy.minusDays(5))); prestamosHist.add(new
+      Prestamo(libros.get(7), usuarios.get(2), hoy.minusDays(15), hoy));
+      prestamosHist.add(new Prestamo(libros.get(6), usuarios.get(3),
+      hoy.minusDays(15), hoy)); }
      */
     public static void cargaDatosPrueba12() {
         libros.add(new Libro("1-11", "El Hobbit", "JRR Tolkien", "Aventuras", 3));
@@ -868,6 +874,7 @@ public class Biblioteca2025 {
             }
         }
     }
+
     /**
      *
      * Metodo para añadir excepciones si no hay stock o no existe dicho libro
@@ -889,5 +896,219 @@ public class Biblioteca2025 {
             throw new LibroNoDisponible(cadena);
         }
         return pos;
+    }
+
+    public static boolean esInt(String s) {
+        int n;
+        try {
+            n = Integer.parseInt(s);
+            return true;
+
+        } catch (NumberFormatException ex) {
+            return false;
+        }
+    }
+
+    public static boolean esDouble(String s) {
+        Double n;
+        try {
+            n = Double.parseDouble(s);
+            return true;
+
+        } catch (NumberFormatException ex) {
+            return false;
+        }
+    }
+
+    public static boolean validarDNI(String dni) {
+        //Verificar si tiene un formato valido
+        if (dni.isBlank() || !dni.matches("\\d{8} [A-HJ-NP-TV-Z]")) {
+            return false;
+        }
+        //Extraer el numero y la letra del DNI
+        String numeroStr = dni.substring(0, 8);
+        char letra = dni.charAt(8);
+
+        //Calcular la letra correspondiente al numero del DNI
+        char letraCalculada = calcularLetraDNI(Integer.parseInt(numeroStr));
+
+        //Devuelve true si la letra del DNI y la calculada es corercta. se devuelve true si se cumple, y false si no.
+        return letra == letraCalculada;
+    }
+
+    private static char calcularLetraDNI(int numero) {
+        String letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+        return letras.charAt(numero % 23);
+    }
+
+    public static void listadosConStreams() {
+        //Listados generales de libros y usuarios con STREAMS
+        System.out.println("Libros listados desde un STREAM:");
+        libros.stream().forEach(l -> System.out.println(l));
+        System.out.println("\nUsuarios listados desde un STREAM:");
+        usuarios.stream().forEach(u -> System.out.println(u));
+
+        //Listados selectivos (filter) con STREAMS
+        System.out.println("\nLibros de la seccion aventuras:");
+        libros.stream().filter(l -> l.getGenero().equalsIgnoreCase("aventuras"))
+                .forEach(l -> System.out.println(l));
+
+        System.out.println("\nLibros de la seccion novela negra o del autor JRR tolkien:");
+        libros.stream().filter(l -> l.getGenero().equalsIgnoreCase("novela negra")
+                || l.getAutor().equalsIgnoreCase("jrr tolkien"))
+                .forEach(l -> System.out.println(l));
+
+        System.out.println("\nPrestamos fuera de plazo:");
+        prestamos.stream().filter(p -> p.getFechaDev().isBefore(LocalDate.now()))
+                .forEach(p -> System.out.println(p));
+
+        System.out.println("\nPrestamos activos y no activos del usuario(teclear NOMBRE):");
+        String nombre = sc.next();
+        prestamos.stream().filter(p -> p.getUsuarioPrest().getNombre().equalsIgnoreCase(nombre))
+                .forEach(p -> System.out.println(p));
+        prestamosHist.stream().filter(p -> p.getUsuarioPrest().getNombre().equalsIgnoreCase(nombre))
+                .forEach(p -> System.out.println(p));
+
+        System.out.println("\nPrestamos Fuera de plazo de un usuario(teclear NOMBRE):");
+        String nombre2 = sc.next();
+        prestamos.stream().filter(p -> p.getUsuarioPrest().getNombre().equalsIgnoreCase(nombre2)
+                && p.getFechaDev().isBefore(LocalDate.now()))
+                .forEach(p -> System.out.println(p));
+
+        System.out.println("\nPrestamos activos de libros del genero aventuras:");
+        prestamos.stream().filter(p -> p.getLibroPrest().getGenero().equalsIgnoreCase("aventuras"))
+                .forEach(p -> System.out.println(p));
+
+    }
+    
+        private static void libroMasLeido() {
+        ArrayList<Integer> contadoresLibros = new ArrayList();
+        int contador;
+        for (Libro l : libros) {
+            contador = 0;
+            for (Prestamo p : prestamos) {
+                if (l == p.getLibroPrest()) {
+                    contador++;
+                }
+            }
+            contadoresLibros.add(contador);
+        }
+
+        int max = 0;
+        for (int c : contadoresLibros) {
+            if (c > max) {
+                max = c;
+            }
+        }
+
+        System.out.println("El libro/s mas leido/s con " + max + " prestamos es/son: ");
+
+        for (int i = 0; i < contadoresLibros.size(); i++) {
+            if (contadoresLibros.get(i) == max) {
+                System.out.println(libros.get(i));
+            }
+        }
+
+        System.out.println("");
+
+        /* CON STREAMS 
+        Si existe prestamosHist hay que fusionar ambas colecciones prestamos y prestamosHist
+        ArrayList <Prestamo> prestamosTodos= new ArrayList(prestamos);
+        prestamosTodos.addAll(prestamosHist);
+         */
+        Map<Libro, Long> librosLecturas = prestamos.stream()
+                .map(p -> p.getLibroPrest())
+                .collect(Collectors.groupingBy(p -> p, Collectors.counting()));
+
+        Long maxLecturas = Collections.max(librosLecturas.values());
+        System.out.println("El máximo de veces que un libro ha sido préstado es: " + maxLecturas);
+        // Para encontrar los libros asociados al valor máximo
+        for (Map.Entry<Libro, Long> entry : librosLecturas.entrySet()) {
+            if (entry.getValue().equals(maxLecturas)) {
+                System.out.println(entry.getKey());
+            }
+        }
+    }
+
+    private static void usuarioMasLector() {
+        ArrayList<Integer> contadoresUsuarios = new ArrayList();
+        int contador;
+        for (Usuario u : usuarios) {
+            contador = 0;
+            for (Prestamo p : prestamos) {
+                if (u == p.getUsuarioPrest()) {
+                    contador++;
+                }
+            }
+
+            contadoresUsuarios.add(contador);
+        }
+
+        int max = 0;
+        for (int c : contadoresUsuarios) {
+            if (c > max) {
+                max = c;
+            }
+        }
+
+        System.out.println("Los usuarios/as mas lectores/as con " + max + " prestamos son: ");
+
+        for (int i = 0; i < contadoresUsuarios.size(); i++) {
+            if (contadoresUsuarios.get(i) == max) {
+                System.out.println(usuarios.get(i));
+            }
+        }
+
+        /* CON STREAMS 
+        Si existe prestamosHist hay que fusionar ambas colecciones prestamos y prestamosHist
+        ArrayList <Prestamo> prestamosTodos= new ArrayList(prestamos);
+        prestamosTodos.addAll(prestamosHist);
+         */
+        Map<Usuario, Long> usuariosLecturas = prestamos.stream()
+                .map(p -> p.getUsuarioPrest())
+                .collect(Collectors.groupingBy(p -> p, Collectors.counting()));
+
+        Long maxLecturas = Collections.max(usuariosLecturas.values());
+        System.out.println("El máximo préstamos que ha realizado un usuario ha sido: " + maxLecturas);
+        // Para encontrar los usuarios asociados al valor máximo
+        for (Map.Entry<Usuario, Long> entry : usuariosLecturas.entrySet()) {
+            if (entry.getValue().equals(maxLecturas)) {
+                System.out.println(entry.getKey());
+            }
+        }
+
+    }
+
+    public static void ordenarConStreams(){
+        System.out.println("\nListado de libros ordenados alfabeticamente por título:");
+        libros.stream().sorted(Comparator.comparing(Libro::getTitulo)).forEach(l->System.out.println(l));
+     
+        System.out.println("\nListado de libros ordenados por ejemplares de + a -:");
+        libros.stream().sorted(Comparator.comparing(Libro::getEjemplares).reversed()).forEach(l->System.out.println(l));
+    
+        
+        System.out.println("\nListado de Prestamos ordenados por Fecha prestamo:");
+        prestamos.stream().sorted(Comparator.comparing(Prestamo::getFechaPrest)).forEach(p->System.out.println(p));
+        /*
+        System.out.println("\nListado de libros ordenados por número de prestamos:");
+        libros.stream().sorted(Comparator.comparing(l->numPrestamosLibro((Libro) l)).reversed())
+                .forEach(l->System.out.println(l + " Unidades prestadas: " + numPrestamosLibro(l)));
+*/
+    }
+
+    public static int numPrestamosLibro(String isbn) {
+        int cont = 0;
+        for (Prestamo p : prestamos) {
+            if (p.getLibroPrest().getIsbn().equalsIgnoreCase(isbn)) {
+                cont++;
+            }
+        }
+        for (Prestamo p : prestamosHist) {
+            if (p.getLibroPrest().getIsbn().equalsIgnoreCase(isbn)) {
+                cont++;
+
+            }
+        }
+        return cont;
     }
 }
